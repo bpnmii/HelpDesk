@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum hours {
+  h08
+  h09
+  h10
+  h11
+  h14
+  h15
+  h16
+  h17
+}
+
+enum callStatus {
+  aberto
+  em_andamento
+  encerrado
+}
+
+enum serviceStatus {
+  ativo
+  inativo
+}
+
+enum Role {
+  cliente
+  admin
+  technical
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  profile String?
+
+  role Role @default(cliente)
+
+  calls Call[]
+
+  @@map("users")
+}
+
+model Technical {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  role Role @default(technical)
+  profile String?
+  
+  hour hours[]
+
+  calls Call[]
+
+  @@map("technicals")
+}
+
+model Service {
+  name String @unique
+  amount Float
+  status serviceStatus? @default(ativo)
+
+  calls Call[]
+
+  @@map("services")
+}
+
+model Call {
+  id Int @id @default(autoincrement())
+  title String
+  serviceName String 
+  describe String
+  amount Float
+  clientId Int
+  technicalId Int
+
+  status callStatus
+
+  user User @relation(fields: [clientId], references: [id])
+  technical Technical @relation(fields: [technicalId], references: [id])
+  service Service @relation(fields: [serviceName], references: [name])
+
+  updatdAt DateTime? @updatedAt() @map("updated_at")
+  @@map("calls")
+
+}
