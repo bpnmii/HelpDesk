@@ -2,7 +2,7 @@ import { AppError } from "@/utils/AppError";
 import { Request, Response } from "express";
 import { prisma } from "@/database/prisma";
 import { hash } from "bcrypt";
-import { z } from "zod";
+import { optional, z } from "zod";
 
 export class UsersController {
    async create(req: Request, res: Response) {
@@ -10,9 +10,10 @@ export class UsersController {
       name: z.string().min(2, { message: "Put a valid name" }),
       email: z.string().email(),
       password: z.string().min(6, { message: "Put a valid password" }),
+      role: z.enum(["cliente", "admin"]).optional()
     });
 
-    const { name, email, password } = bodySchema.parse(req.body);
+    const { name, email, password, role } = bodySchema.parse(req.body);
 
     const userWithSameEmail = await prisma.user.findFirst({ where: { email } });
 
@@ -27,6 +28,7 @@ export class UsersController {
         name,
         email,
         password: hashedPassword,
+        role
       },
     });
 
@@ -69,7 +71,6 @@ export class UsersController {
 
       const {id} = paramsSchema.parse(req.params)
       const {password, profile} = bodySchema.parse(req.body)
-
 
       if(!password && !profile){
         throw new AppError("please change something to update", 400)

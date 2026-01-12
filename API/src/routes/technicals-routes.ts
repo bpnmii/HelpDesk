@@ -8,9 +8,10 @@ import { verifyUserAuthorization } from "@/middlewares/verifyUserAuthorization";
 const technicalsRoutes = Router()
 const technicalsController = new TechnicalsController()
 
+technicalsRoutes.post("/", technicalsController.create)
+
 technicalsRoutes.use( ensureAuthenticated, verifyUserAuthorization(["technical"]))
 
-technicalsRoutes.post("/", technicalsController.create)
 technicalsRoutes.get("/", ensureAuthenticated, verifyUserAuthorization(["admin"]),technicalsController.index)
 technicalsRoutes.get("/:id", technicalsController.show)
 technicalsRoutes.patch("/:id", verifyUserAuthorization(["admin"]), technicalsController.update)

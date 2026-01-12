@@ -21,17 +21,22 @@ export function ensureAuthenticated(
             throw new AppError("JWT token not fount", 401)
         }
 
-        const [, token] = authHeader.split("")
+        const [, token] = authHeader.split(" ")
 
         const { role, sub: user_id} = verify(token, authConfig.jwt.secret) as TokenPayload
+
+        console.log(token)
 
         request.user = {
             id: user_id,
             role,
         }
 
+        
+
         return next()
     } catch (error){
+        console.log(error)
         throw new AppError("Invalid JWT token", 401)
     }
 }

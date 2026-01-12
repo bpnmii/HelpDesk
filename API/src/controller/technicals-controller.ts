@@ -14,15 +14,15 @@ export class TechnicalsController{
 
     const { name, email, password } = bodySchema.parse(req.body);
 
-    const userWithSameEmail = await prisma.user.findFirst({ where: { email } });
+    const technicalWithSameEmail = await prisma.technical.findFirst({ where: { email } });
 
-    if (userWithSameEmail) {
-      throw new AppError("User with same email already exists");
+    if (technicalWithSameEmail) {
+      throw new AppError("technical with same email already exists");
     }
 
     const hashedPassword = await hash(password, 8);
 
-    const user = await prisma.user.create({
+    const technical = await prisma.technical.create({
       data: {
         name,
         email,
@@ -30,17 +30,17 @@ export class TechnicalsController{
       },
     });
 
-    const { password: _, ...userWithoutPassword } = user;
+    const { password: _, ...technicalWithoutPassword } = technical;
 
-    return res.status(201).json(userWithoutPassword);
+    return res.status(201).json(technicalWithoutPassword);
   }
   async index(req: Request, res: Response) {
 
-    const users = await prisma.user.findMany({
+    const technicals = await prisma.technical.findMany({
       select: { id: true, name: true, email: true, role: true },
     });
 
-    return res.json(users);
+    return res.json(technicals);
   }
 
   async show(req: Request, res: Response) {
@@ -50,7 +50,7 @@ export class TechnicalsController{
 
     const { id } = paramsSchema.parse(req.params);
 
-    const user = await prisma.user.findUnique({
+    const technical = await prisma.technical.findUnique({
       where: { id },
     });
   }
@@ -82,6 +82,7 @@ export class TechnicalsController{
     const technical = await prisma.technical.update({
       where: { id },
       data
+      
     })
 
     return res.json({ message: "Update realised", technical })
@@ -94,8 +95,8 @@ export class TechnicalsController{
 
     const { id } = paramsSchema.parse(req.params);
 
-    const user = await prisma.user.delete({ where: { id } });
+    const technical = await prisma.technical.delete({ where: { id } });
 
-    return res.status(202).json({ message: "User deleted sucessfully" });
+    return res.status(202).json({ message: "technical deleted sucessfully" });
   }
 }
