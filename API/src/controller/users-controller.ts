@@ -10,7 +10,7 @@ export class UsersController {
       name: z.string().min(2, { message: "Put a valid name" }),
       email: z.string().email(),
       password: z.string().min(6, { message: "Put a valid password" }),
-      role: z.enum(["cliente", "admin"]).optional()
+      role: z.enum(["cliente", "admin", "technical"]).optional()
     });
 
     const { name, email, password, role } = bodySchema.parse(req.body);
@@ -66,24 +66,28 @@ export class UsersController {
 
       const bodySchema = z.object({
         password: z.string().optional(),
-        profile: z.string().optional()
+        profile: z.string().optional(),
+        hour: z.enum(["H08", "H09", "H10", "H11", "H14", "H15", "H16", "H17"]).nullable().optional()
       })
 
       const {id} = paramsSchema.parse(req.params)
-      const {password, profile} = bodySchema.parse(req.body)
+      const {password, profile, hour} = bodySchema.parse(req.body)
 
-      if(!password && !profile){
-        throw new AppError("please change something to update", 400)
-      }
+      if (!password && !profile && hour === undefined) {
+      throw new AppError("Please change something to update", 400)
+    }
 
-      const user = await prisma.user.update({
-          data:{
-            password, profile
-          },
-          where:{
-            id
-          }
-      })
+    const data: any = {}
+
+    if (password !== undefined) data.password = password
+    if (profile !== undefined) data.profile = profile
+    if (hour !== undefined) data.hour = hour ? [hour] : []
+
+    const user = await prisma.user.update({
+      where: { id },
+      data
+      
+    })
 
       return res.json({message: "update realised"})
     }

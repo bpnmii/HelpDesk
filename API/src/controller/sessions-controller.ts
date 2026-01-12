@@ -7,7 +7,7 @@ import { compare } from "bcrypt";
 import { sign } from "jsonwebtoken";
 
 class SessionsController {
-  async createU(request: Request, response: Response) {
+  async create(request: Request, response: Response) {
     const bodySchema = z.object({
       email: z.string().email(),
       password: z.string().min(6),
@@ -33,38 +33,6 @@ class SessionsController {
 
     const token = sign({ role: user.role ?? "cliente" }, secret, {
       subject: String(user.id),
-      expiresIn,
-    });
-
-    return response.json({ token });
-  }
-
-  async createT(request: Request, response: Response) {
-    const bodySchema = z.object({
-      email: z.string().email(),
-      password: z.string().min(6),
-    });
-
-    const { email, password } = bodySchema.parse(request.body);
-
-    const technical = await prisma.technical.findFirst({
-      where: { email },
-    });
-
-    if (!technical) {
-      throw new AppError("Invalid email or password", 401);
-    }
-
-    const passwordMatched = await compare(password, technical.password);
-
-    if (!passwordMatched) {
-      throw new AppError("Invalid email or password", 401);
-    }
-
-    const { secret, expiresIn } = authConfig.jwt;
-
-    const token = sign({ role: technical.role ?? "technical" }, secret, {
-      subject: String(technical.id),
       expiresIn,
     });
 

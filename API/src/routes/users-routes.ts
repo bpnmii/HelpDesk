@@ -10,7 +10,9 @@ const usersController = new UsersController();
 
 usersRoutes.post("/", usersController.create);
 
-usersRoutes.get("/", ensureAuthenticated, verifyUserAuthorization(["cliente", "admin"]),usersController.index);
+usersRoutes.use(ensureAuthenticated, verifyUserAuthorization(["cliente", "admin", "technical"]))
+
+usersRoutes.get("/",usersController.index);
 usersRoutes.get("/:id", usersController.show);
 usersRoutes.patch("/:id", usersController.update);
 usersRoutes.delete("/:id", usersController.remove);

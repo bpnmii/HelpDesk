@@ -44,24 +44,11 @@ model User {
 
   role Role @default(cliente)
 
-  calls Call[]
-
-  @@map("users")
-}
-
-model Technical {
-  id Int @id @default(autoincrement())
-  name String
-  email String @unique
-  password String
-  role Role @default(technical)
-  profile String?
-  
   hour hours[]
 
   calls Call[]
 
-  @@map("technicals")
+  @@map("users")
 }
 
 model Service {
@@ -86,7 +73,6 @@ model Call {
   status callStatus
 
   user User @relation(fields: [clientId], references: [id])
-  technical Technical @relation(fields: [technicalId], references: [id])
   service Service @relation(fields: [serviceName], references: [name])
 
   updatdAt DateTime? @updatedAt() @map("updated_at")
