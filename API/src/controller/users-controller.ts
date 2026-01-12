@@ -74,7 +74,7 @@ export class UsersController {
       const {password, profile, hour} = bodySchema.parse(req.body)
 
       if (!password && !profile && hour === undefined) {
-      throw new AppError("Please change something to update", 400)
+        throw new AppError("Please change something to update", 400)
     }
 
     const data: any = {}

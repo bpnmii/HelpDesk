@@ -68,9 +68,8 @@ model Call {
   describe String
   amount Float
   clientId Int
-  technicalId Int
 
-  status callStatus
+  status callStatus @default(aberto)
 
   user User @relation(fields: [clientId], references: [id])
   service Service @relation(fields: [serviceName], references: [name])

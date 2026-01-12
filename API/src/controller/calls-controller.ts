@@ -1,7 +1,6 @@
 import { AppError } from "@/utils/AppError";
 import { Request, Response} from "express";
 import { prisma } from "@/database/prisma";
-import { hash } from "bcrypt";
 import {z} from "zod"
 
 export class CallsController{
@@ -10,13 +9,12 @@ export class CallsController{
             title: z.string().min(3, { message: "Put a valid title" }),
             describe: z.string().min(10),
             amount: z.number().positive(),
-            status: z.enum(["aberto", "em_andamento", "encerrado"]),
+            status: z.enum(["aberto", "em_andamento", "encerrado"]).optional(),
             serviceName: z.string().min(6, { message: "Put a valid service name" }),
             clientId: z.number(),
-            technicalId: z.number(),
         });
 
-        const { title, serviceName, describe, amount, clientId, technicalId, status } = bodySchema.parse(req.body);
+        const { title, serviceName, describe, amount, clientId, status } = bodySchema.parse(req.body);
 
         if(status === "encerrado"){
             throw new AppError("This call has ended", 401)
@@ -30,7 +28,6 @@ export class CallsController{
                 status,
                 serviceName: serviceName,
                 clientId: clientId,
-                technicalId: technicalId,
             },
         });
 
@@ -42,14 +39,13 @@ export class CallsController{
             select: {
                 title:true, describe:true, status:true, amount:true,
                 user: {select:{name: true}},
-                technical: {select:{name: true}},
             },
         });
 
         return res.json(calls)
     }
 
-    async showC(req: Request, res: Response){
+    async show(req: Request, res: Response){
         const paramsSchema = z.object({
             id: z.coerce.number(),
         });
@@ -60,25 +56,6 @@ export class CallsController{
             select: {
                 title:true, describe:true, status:true, amount:true,
                 user: {select:{name: true}},
-                technical: {select:{name: true}},
-            },
-        });
-
-        return res.json(call)
-    }
-
-    async showT(req: Request, res: Response){
-        const paramsSchema = z.object({
-            id: z.coerce.number(),
-        });
-        const { id } = paramsSchema.parse(req.params);
-
-        const call = await prisma.call.findUnique({
-            where: {id},
-            select: {
-                title:true, describe:true, status:true, amount:true,
-                user: {select:{name: true}},
-                technical: {select:{name: true}},
             },
         });
 
@@ -101,7 +78,7 @@ export class CallsController{
             throw new AppError("Plese change something to update", 400)
         }
 
-        const call = await prisma.call.update({
+        const call = await prisma.call.updateMany({
             data:{
                 status
             },
