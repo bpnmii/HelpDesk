@@ -1,0 +1,526 @@
+{
+	"info": {
+		"_postman_id": "b7903c3e-1619-4abd-8eac-f66880f42382",
+		"name": "API-HelpDesk",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50141108",
+		"_collection_link": "https://bpnmii-7363713.postman.co/workspace/Milena's-Workspace~48b9ab8c-bb71-4f03-8cae-76e93cbd9ebf/collection/50141108-b7903c3e-1619-4abd-8eac-f66880f42382?action=share&source=collection_link&creator=50141108"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"jamilly\",\n    \"email\": \"jamilly.tec@gmail.com\",\n    \"password\": \"123456\",\n    \"role\": \"technical\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/users",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Index",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/users",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/users/4",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"users",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiY2xpZW50ZSIsImlhdCI6MTc2ODIzMjMxMCwiZXhwIjoxNzY4MzE4NzEwLCJzdWIiOiI2In0.fC0TnDoWPMHJNZ0vKmoIl_XoTZY-ZyUY7Z4oLAe9xPE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"1234567\",\n    \"hour\": [\"H12\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/users/9",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"users",
+								"9"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMjY0OTEsImV4cCI6MTc2ODMxMjg5MSwic3ViIjoiNCJ9.-T582_yvvzI955amup16EhCyA92nJ-J7_ccntdJJNcY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/users/1",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"lavar cabelo\",\n    \"amount\": 50.99\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Index",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/services",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"lavar cabelo\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services/tratar o cabelo",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"services",
+								"tratar o cabelo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services/lavar cabelo",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"services",
+								"lavar cabelo"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Calls",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n \"title\": \"Carro Sujo\",\n \"serviceName\": \"lavar carro\",\n \"describe\": \"Sujo de terra, fui pro mei do mato\",\n \"amount\": 130.78,\n \"clientId\": 6,\n \"technicalId\": 7\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/calls",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"calls"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Index",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/calls",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"calls"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/calls/1",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"calls",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"em_andamento\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/calls/2",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"calls",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjgyMzMzMDYsImV4cCI6MTc2ODMxOTcwNiwic3ViIjoiOCJ9.00BQ82Zk6GoR-XviZUR9JRU1D6XYs_RZ3WE8hUHvhIs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/calls/1",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"calls",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sessions",
+			"item": [
+				{
+					"name": "LogIn",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"rogerio@gmail.com\",\n    \"password\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/sessions",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"sessions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": ""
+		}
+	]
+}
