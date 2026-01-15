@@ -8,8 +8,9 @@ export function AuthRoutes() {
   return (
     <Routes>
       <Route path="/" element={<AuthLayout />}>
-        <Route path="/SignUp" element={<SignUp />} />
+        <Route index element={<SignIn />} /> 
         <Route path="/SignIn" element={<SignIn />} />
+        <Route path="/SignUp" element={<SignUp />} />
       </Route>
     </Routes>
   );

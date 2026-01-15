@@ -5,7 +5,7 @@ export function SignUp(){
     return (
         <main className="">
             <div>
-                <form className="border border-gray-500 rounded-2xl p-15 pt-2 mt-8 bg-white">
+                <form className="border border-gray-500 rounded-2xl p-12 pt-2 mt-8 bg-white">
                     <div className="mb-9">
                         <h1 className="text-lg mt-5" >Crie sua conta</h1>
                         <span className="text-xs text-gray-300 ">Informe seu nome, e-mail e senha </span>
@@ -13,12 +13,12 @@ export function SignUp(){
                     <Input name="name" required legend="NOME" placeholder="Digite o nome completo" />
 
                     <br />
-                    <br />
+                  
 
                     <Input name="email" required legend="E-MAIL" placeholder="exemplo@email.com" />
 
                     <br />
-                    <br />
+                
 
                     <Input name="password" required legend="SENHA" placeholder="Digite sua senha" />
                     

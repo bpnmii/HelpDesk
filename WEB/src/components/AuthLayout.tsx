@@ -6,14 +6,18 @@ import LoginBackground from "../assets/LoginBackground.svg"
 
 export function AuthLayout() {
   return (
-    <main style={{ backgroundImage: `url(${LoginBackground})` }} className="min-h-screen w-full grid grid-cols-2 bg-cover">
+    <main style={{ backgroundImage: `url(${LoginBackground})` }} className="h-lvh flex justify-end bg-cover pt-8">
 
       <div/>
 
-      <div className="flex flex-col items-center justify-center bg-white rounded-tl-4xl">
+      <div className=" bg-white pt-12 flex flex-col items-center rounded-t-4xl md:w-1/3 sm:w-full md:rounded-tr-none">
 
-        <img src={logo} alt="HelpDesk Logo" className="mb-10 w-40 rounded-l-full fixed inset-y-0 top-10"/>
-        <Outlet />
+        <header className="">
+          <img src={logo} alt="HelpDesk Logo" className=""/>
+
+        </header>
+
+        <Outlet/>
 
       </div>
 

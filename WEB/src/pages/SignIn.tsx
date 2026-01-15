@@ -4,7 +4,7 @@ import { Button } from "../components/Button"
 export function SignIn(){
     return (
         <div className="space-y-6">
-            <form className="bg-white border border-gray-500 rounded-2xl p-15 pt-2 mt-8 shadow-sm">
+            <form className="bg-white border border-gray-500 rounded-2xl p-12 pt-2 mt-8 shadow-sm">
                 <div className="mb-9">
                     <h1 className="text-lg mt-5" >Acesse o portal</h1>
                     <span className="text-xs text-gray-300 ">Entre usando seu e-mail e senha cadastrados</span>
@@ -12,7 +12,6 @@ export function SignIn(){
 
                 <Input name="email" required legend="E-MAIL" placeholder="exemplo@email.com" />
 
-                <br />
                 <br />
 
                 <Input name="password" required legend="SENHA" placeholder="Digite sua senha" />
