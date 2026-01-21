@@ -1,11 +1,11 @@
 import { AuthProvider } from "./contexts/AuthContext.tsx"
 
-import { Routes } from "./routes/index.tsx"
+import { Index } from "./routes/index.tsx"
 
 export function App(){
   return ( 
   <AuthProvider>
-    <Routes/>
+    <Index/>
   </AuthProvider>
   )
 }

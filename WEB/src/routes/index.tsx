@@ -1,35 +1,46 @@
-import { BrowserRouter } from "react-router-dom";
+import { Route, Routes } from "react-router-dom"
+import { BrowserRouter } from "react-router-dom"
 
-import { Loading } from "../components/Loading";
+import { AuthLayout } from "../components/AuthLayout"
 
-import { useAuth } from "../hooks/useAuth";
+import { NotFound } from "../pages/NotFound"
+import { SignIn } from "../pages/SignIn"
+import { SignUp } from "../pages/SignUp"
 
-import { AuthRoutes } from "./auth-routes";
-import { ClientRoutes } from "./client-routes";
+//import { useAuth } from "../hooks/useAuth";
 
-export function Routes() {
-  const { session, isLoading } = useAuth();
+import { Aside } from "../components/Aside"
 
-  function Route() {
-    switch (session?.user.role) {
-      case "client":
-        return <ClientRoutes />;
-      // case "technical":
-      //     return <TechnicalRoutes />
-      // case "admin":
-      //     return <AdminRoutes />
-      default:
-        return <ClientRoutes />;
-    }
-  }
+import {Calls} from "../pages/Calls"
+import { NewCalls } from "../pages/NewCalls"
 
-  if (isLoading) {
-    return <Loading />;
-  }
+import { Client } from "../pages/Client"
+import { Technicals } from "../pages/Technicals"
+import { Services } from "../pages/Services"
 
-  return (
-    <BrowserRouter>
-      <Route />
-    </BrowserRouter>
-  );
+import { Profile } from "../pages/Profile"
+
+export function Index(){
+    return(
+      <BrowserRouter>
+        <Routes>
+            <Route path="/" element={<AuthLayout />}>
+                <Route path="/" element={<SignIn/>}/>
+                <Route path="/SignUp" element={<SignUp/>}/>
+            </Route>
+
+
+            <Route path="/" element={<Aside />}>
+                <Route path="/Calls" element={<Calls/>} />
+                <Route path="/NewCalls" element={<NewCalls />} />
+                <Route path="/Client" element={<Client/>} />
+                <Route path="/Technicals" element={<Technicals/>} />
+                <Route path="/Services" element={<Services/>} />
+                <Route path="/Profile" element={<Profile/>} />
+            </Route>
+
+            <Route path="*" element={<NotFound/>}/>
+        </Routes>
+      </BrowserRouter>  
+    )
 }
