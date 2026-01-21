@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "tsx watch --env-file .env src/server.ts"
   },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
   "author": "Milena",
   "license": "ISC",
   "dependencies": {

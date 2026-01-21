@@ -5,23 +5,31 @@ import { Loading } from "../components/Loading";
 import { useAuth } from "../hooks/useAuth";
 
 import { AuthRoutes } from "./auth-routes";
-//import { LoginRoutes } from "./login-routes";
+import { ClientRoutes } from "./client-routes";
 
-export function Routes(){
-    const { isLoading } = useAuth()
+export function Routes() {
+  const { session, isLoading } = useAuth();
 
-    function Route(){
-      return <AuthRoutes />
-        
+  function Route() {
+    switch (session?.user.role) {
+      case "client":
+        return <ClientRoutes />;
+      // case "technical":
+      //     return <TechnicalRoutes />
+      // case "admin":
+      //     return <AdminRoutes />
+      default:
+        return <ClientRoutes />;
     }
+  }
 
-    if(isLoading){
-        return <Loading/>
-    }
+  if (isLoading) {
+    return <Loading />;
+  }
 
-    return (
-        <BrowserRouter>
-            <Route />
-        </BrowserRouter>
-    )
+  return (
+    <BrowserRouter>
+      <Route />
+    </BrowserRouter>
+  );
 }

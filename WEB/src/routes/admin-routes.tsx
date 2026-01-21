@@ -1,14 +1,14 @@
 // import { Routes, Route } from "react-router-dom";
 
 // import { NotFound } from "../pages/NotFound";
-// import { LoginLayout } from "../components/LoginLayout";
+// import { Aside } from "../components/Aside";
 
 // export function AdminRoutes() {
 //   return (
 //     <Routes>
-//       <Route path="/" element={<LoginLayout />}>
-//         <Route path="/" element={<ClientCalls />} />
-//         <Route path="/ClientNewCalls" element={<ClientNewCalls />} />
+//       <Route path="/" element={<Aside />}>
+//         <Route path="/" element={<Calls />} />
+//         <Route path="/NewCalls" element={<NewCalls />} />
 //       </Route>
 //       <Route path="*" element={<NotFound/>}/>
 //     </Routes>

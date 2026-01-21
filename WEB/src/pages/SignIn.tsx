@@ -1,12 +1,13 @@
 import { useActionState } from "react"
 import { z, ZodError} from "zod"
 import { AxiosError } from "axios"
+import { useNavigate } from "react-router-dom"
 
 import { api } from "../services/api"
+import { useAuth } from "../hooks/useAuth"
 
 import { Input } from "../components/Input"
 import { Button } from "../components/Button"
-import { useAuth } from "../hooks/useAuth"
 
 
 const SignInScheme = z.object({
@@ -19,6 +20,8 @@ export function SignIn(){
 
     const auth = useAuth()
 
+    // const navigate = useNavigate()
+
     async function SignIn(_: any ,formData: FormData){
         try {
             const data = SignInScheme.parse({
@@ -29,6 +32,7 @@ export function SignIn(){
             const response = await api.post("/sessions", data)
             auth.save(response.data)
 
+            // navigate("/")
         } catch (error) {
             console.log(error)
 

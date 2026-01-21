@@ -4,12 +4,12 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url = env("DATABASE_URL")
 }
 
-enum hours {
+enum BusinessHour {
   H08
-  H09
+  H09 
   H10
   H11
   H12
@@ -25,43 +25,43 @@ enum hours {
   H22
 }
 
-enum callStatus {
-  aberto
-  em_andamento
-  encerrado
+enum CallStatus {
+  open
+  processing
+  ended
 }
 
-enum serviceStatus {
-  ativo
-  inativo
+enum ServiceStatus {
+  active
+  inative
 }
 
 enum Role {
-  cliente
+  client
   admin
   technical
 }
 
-model User {
+model User{
   id Int @id @default(autoincrement())
   name String
   email String @unique
   password String
   profile String?
 
-  role Role @default(cliente)
+  role Role @default(client)
+  hour BusinessHour[]
 
-  hour hours[]
-
-  calls Call[]
+  clientCall Call[] @relation("client")
+  technicalCall Call[] @relation("technical")
 
   @@map("users")
 }
 
-model Service {
+model Service{
   name String @unique
   amount Float
-  status serviceStatus? @default(ativo)
+  status ServiceStatus? @default(inative)
 
   calls Call[]
 
@@ -69,19 +69,22 @@ model Service {
 }
 
 model Call {
-  id Int @id @default(autoincrement())
-  title String
-  serviceName String 
-  describe String
-  amount Float
-  clientId Int
+  id          Int        @id @default(autoincrement())
+  title       String
+  describe    String
+  status      CallStatus @default(open)
 
-  status callStatus @default(aberto)
+  serviceAmount Float
 
-  user User @relation(fields: [clientId], references: [id])
-  service Service @relation(fields: [serviceName], references: [name])
+  clientId    Int      @map("client_id")
+  TechnicalId Int        @map("technical_id")
+  serviceName String   @map("service_name")
 
-  updatdAt DateTime? @updatedAt() @map("updated_at")
+  client      User      @relation("client" ,fields: [clientId], references: [id])
+  technical      User      @relation( "technical",fields: [TechnicalId], references: [id])
+  service   Service   @relation(fields: [serviceName], references: [name])
+
+  updatdAt  DateTime? @updatedAt() @map("updated_at")
+
   @@map("calls")
-
 }

@@ -1,16 +1,16 @@
 // import { Routes, Route } from "react-router-dom";
 
-// import { LoginLayout } from "../components/LoginLayout";
-// import { ClientCalls } from "../pages/client/ClientCalls";
-// import { ClientNewCalls } from "../pages/client/ClientNewCalls";
+// import { Aside } from "../components/Aside";
+// import { Calls } from "../pages/client/Calls";
+// import { NewCalls } from "../pages/client/NewCalls";
 // import { NotFound } from "../pages/NotFound";
 
 // export function TechnicalRoutes() {
 //   return (
 //     <Routes>
-//       <Route path="/" element={<LoginLayout />}>
-//         <Route path="/" element={<ClientCalls />} />
-//         <Route path="/ClientNewCalls" element={<ClientNewCalls />} />
+//       <Route path="/" element={<Aside />}>
+//         <Route path="/" element={<Calls />} />
+//         <Route path="/NewCalls" element={<NewCalls />} />
 //       </Route>
 //       <Route path="*" element={<NotFound/>}/>
 //     </Routes>

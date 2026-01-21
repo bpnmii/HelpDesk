@@ -1,63 +1,93 @@
-import { useState, useEffect } from "react"
-import { createContext, type ReactNode } from "react"
-import { api } from "../services/api"
+import { useState, useEffect } from "react";
+import { createContext, type ReactNode } from "react";
+import { api } from "../services/api";
 
 type AuthContext = {
-    isLoading: boolean
-    session: null | UserAPIResponse
-    save: (data: UserAPIResponse) => void
-    remove: () => void
-}
+  isLoading: boolean;
+  session: null | UserAPIResponse;
+  save: (data: UserAPIResponse) => void;
+  remove: () => void;
+};
 
-const LOCAL_STORAGE_KEY = "@helpdesk"
+const LOCAL_STORAGE_KEY = "@helpdesk";
 
-export const AuthContext = createContext({} as AuthContext)
+export const AuthContext = createContext({} as AuthContext);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [session, setSession] = useState<null | UserAPIResponse>(null)
-    const [isLoading, setIsLoading] = useState(true)
+  const [session, setSession] = useState<null | UserAPIResponse>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    function save(data: UserAPIResponse){
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}:user`, JSON.stringify(data.user))
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}:token`, data.token)
+  function save(data: UserAPIResponse) {
+    localStorage.setItem(
+      `${LOCAL_STORAGE_KEY}:user`,
+      JSON.stringify(data.user),
+    );
+    localStorage.setItem(`${LOCAL_STORAGE_KEY}:token`, data.token);
 
-        api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`
+    api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
 
-        setSession(data)
+    setSession(data);
+  }
+
+  function remove() {
+    setSession(null);
+
+    localStorage.removeItem(`${LOCAL_STORAGE_KEY}:user`);
+    localStorage.removeItem(`${LOCAL_STORAGE_KEY}:token`);
+
+    window.location.assign("/");
+  }
+
+  // function loadUser(){
+  //     const user = localStorage.getItem(`${LOCAL_STORAGE_KEY}:user`)
+  //     const token = localStorage.getItem(`${LOCAL_STORAGE_KEY}:token`)
+
+  //     if(token && user){
+  //         api.defaults.headers.common["Authorization"] = `Bearer ${token}`
+
+  //         setSession({
+  //             token,
+  //             user: JSON.parse(user)
+  //         })
+  //     }
+
+  //     setIsLoading(false)
+  // }
+
+  function loadUser() {
+    const userStorage = localStorage.getItem(`${LOCAL_STORAGE_KEY}:user`);
+    const token = localStorage.getItem(`${LOCAL_STORAGE_KEY}:token`);
+
+    if (!token || !userStorage) {
+      setIsLoading(false);
+      return;
     }
 
-    function remove(){
-        setSession(null)
+    try {
+      const user = JSON.parse(userStorage);
 
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}:user`)
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}:token`)
+      api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-        window.location.assign("/")
+      setSession({
+        token,
+        user,
+      });
+    } catch {
+      localStorage.removeItem(`${LOCAL_STORAGE_KEY}:user`);
+      localStorage.removeItem(`${LOCAL_STORAGE_KEY}:token`);
+      setSession(null);
+    } finally {
+      setIsLoading(false);
     }
+  }
 
-    function loadUser(){
-        const user = localStorage.getItem(`${LOCAL_STORAGE_KEY}:user`)
-        const token = localStorage.getItem(`${LOCAL_STORAGE_KEY}:token`)
+  useEffect(() => {
+    loadUser();
+  }, []);
 
-        if(token && user){
-            api.defaults.headers.common["Authorization"] = `Bearer ${token}`
-            
-            setSession({
-                token,
-                user: JSON.parse(user)
-            })
-        }
-
-        setIsLoading(false)
-    }
-
-    useEffect(() => {
-        loadUser()
-    }, [])
-
-    return (
+  return (
     <AuthContext.Provider value={{ session, save, isLoading, remove }}>
-        {children}
+      {children}
     </AuthContext.Provider>
-    )
+  );
 }
