@@ -10,7 +10,7 @@ export class UsersController {
       name: z.string().min(2, { message: "Put a valid name" }),
       email: z.string().email(),
       password: z.string().min(6, { message: "Put a valid password" }),
-      role: z.enum(["cliente", "admin", "technical"]).optional(), 
+      role: z.enum(["client", "admin", "technical"]).optional(), 
       hour: z.array (z.enum(["H08", "H09", "H10", "H11", "H12", "H13",  "H14", "H15", "H16", "H17", "H18", "H19", "H20", "H21", "H22"])).optional()
 
     });
@@ -59,7 +59,7 @@ export class UsersController {
       where: { id },
     });
 
-    return res.json(user);
+    return res.json({user:user});
   }
 
   async update(req: Request, res: Response){

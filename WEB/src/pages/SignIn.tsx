@@ -31,7 +31,9 @@ export function SignIn() {
       const response = await api.post("/sessions", data);
       auth.save(response.data);
 
+      console.log(auth.save(response.data))
       navigate("/Calls");
+      window.location.reload()
     } catch (error) {
       console.log(error);
 
@@ -64,6 +66,7 @@ export function SignIn() {
           name="email"
           required
           legend="E-MAIL"
+          type="email"
           placeholder="exemplo@email.com"
         />
 
@@ -73,6 +76,7 @@ export function SignIn() {
           name="password"
           required
           legend="SENHA"
+          type="password"
           placeholder="Digite sua senha"
         />
 
@@ -88,7 +92,7 @@ export function SignIn() {
         </Button>
       </form>
 
-      <div className="bg-white border border-gray-500 rounded-2xl p-15 pt-2 pb-5 mt-8">
+      <div className="bg-white border border-gray-500 rounded-2xl p-15 pt-2 pb-5 mt-5">
         <h2 className="text-heading-md mt-5">Ainda não tem uma conta?</h2>
 
         <span className="text-xs text-gray-300 ">Cadastre agora mesmo</span>

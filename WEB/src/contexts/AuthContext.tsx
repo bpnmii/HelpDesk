@@ -18,14 +18,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   function save(data: UserAPIResponse) {
-    localStorage.setItem(
-      `${LOCAL_STORAGE_KEY}:user`,
-      JSON.stringify(data.user),
-    );
+    localStorage.setItem(`${LOCAL_STORAGE_KEY}:user`, JSON.stringify(data));
     localStorage.setItem(`${LOCAL_STORAGE_KEY}:token`, data.token);
 
     api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
 
+    console.log(data.token);
+    console.log(data.user);
     setSession(data);
   }
 

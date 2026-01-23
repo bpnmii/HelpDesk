@@ -72,7 +72,7 @@ export class ServicesController {
 
     const service = await prisma.service.update({
       data: {
-        status: "inativo",
+        status: "inative",
       },
       where: { name },
     });

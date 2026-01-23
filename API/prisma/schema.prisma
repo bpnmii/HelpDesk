@@ -61,7 +61,7 @@ model User{
 model Service{
   name String @unique
   amount Float
-  status ServiceStatus? @default(inative)
+  status ServiceStatus? @default(active)
 
   calls Call[]
 
@@ -72,16 +72,16 @@ model Call {
   id          Int        @id @default(autoincrement())
   title       String
   describe    String
-  status      CallStatus @default(open)
+  status      CallStatus? @default(open)
 
-  serviceAmount Float
+  serviceAmount Float @map("service_amount")
 
   clientId    Int      @map("client_id")
-  TechnicalId Int        @map("technical_id")
+  technicalId Int?        @map("technical_id")
   serviceName String   @map("service_name")
 
   client      User      @relation("client" ,fields: [clientId], references: [id])
-  technical      User      @relation( "technical",fields: [TechnicalId], references: [id])
+  technical   User?      @relation( "technical",fields: [technicalId], references: [id])
   service   Service   @relation(fields: [serviceName], references: [name])
 
   updatdAt  DateTime? @updatedAt() @map("updated_at")

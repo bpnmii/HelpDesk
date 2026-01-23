@@ -31,12 +31,14 @@ class SessionsController {
 
     const { secret, expiresIn } = authConfig.jwt;
 
+    const {password: hashedPassword, ...userWithoutPassword} = user
+
     const token = sign({ role: user.role ?? "cliente" }, secret, {
       subject: String(user.id),
       expiresIn,
     });
 
-    return response.json({ token });
+    return response.json({ token, ...userWithoutPassword });
   }
 }
 export { SessionsController };

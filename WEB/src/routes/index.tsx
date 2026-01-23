@@ -17,10 +17,14 @@ import { NewCalls } from "../pages/NewCalls"
 import { Client } from "../pages/Client"
 import { Technicals } from "../pages/Technicals"
 import { Services } from "../pages/Services"
+import { useAuth } from "../hooks/useAuth"
 
-import { Profile } from "../pages/Profile"
+
+
 
 export function Index(){
+     const user = useAuth();
+
     return(
       <BrowserRouter>
         <Routes>
@@ -32,11 +36,15 @@ export function Index(){
 
             <Route path="/" element={<Aside />}>
                 <Route path="/Calls" element={<Calls/>} />
-                <Route path="/NewCalls" element={<NewCalls />} />
-                <Route path="/Client" element={<Client/>} />
-                <Route path="/Technicals" element={<Technicals/>} />
-                <Route path="/Services" element={<Services/>} />
-                <Route path="/Profile" element={<Profile/>} />
+
+                {user.session?.user.role === "client"? <Route path="/NewCalls" element={<NewCalls />} /> : ""}
+
+                {user.session?.user.role === "admin"? <Route path="/Client" element={<Client/>} /> : ""}
+
+                {user.session?.user.role === "admin"? <Route path="/Technicals" element={<Technicals/>} /> : ""}
+
+                {user.session?.user.role === "admin"? <Route path="/Services" element={<Services/>} /> : ""}
+                
             </Route>
 
             <Route path="*" element={<NotFound/>}/>

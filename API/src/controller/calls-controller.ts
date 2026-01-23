@@ -8,15 +8,16 @@ export class CallsController{
          const bodySchema = z.object({
             title: z.string().min(3, { message: "Put a valid title" }),
             describe: z.string().min(10),
-            amount: z.number().positive(),
-            status: z.enum(["aberto", "em_andamento", "encerrado"]).optional(),
-            serviceName: z.string().min(6, { message: "Put a valid service name" }),
-            clientId: z.number(),
+            service_amount: z.number().positive(),
+            status: z.enum(["open", "processing", "ended"]).optional(),
+            service_name: z.string().min(6, { message: "Put a valid service name" }),
+            client_id: z.number(),
+            technical_id:z.number().optional()
         });
 
-        const { title, serviceName, describe, amount, clientId, status } = bodySchema.parse(req.body);
+        const { title, service_name, describe, service_amount, client_id,  technical_id,status } = bodySchema.parse(req.body);
 
-        if(status === "encerrado"){
+        if(status === "ended"){
             throw new AppError("This call has ended", 401)
         }
 
@@ -24,10 +25,11 @@ export class CallsController{
             data: {
                 title,
                 describe,
-                amount,
+                serviceAmount: service_amount,
                 status,
-                serviceName: serviceName,
-                clientId: clientId,
+                serviceName: service_name,
+                clientId: client_id,
+                technicalId: technical_id
             },
         });
 
@@ -37,8 +39,9 @@ export class CallsController{
     async index(req: Request, res: Response){
         const calls = await prisma.call.findMany({
             select: {
-                title:true, describe:true, status:true, amount:true,
-                user: {select:{name: true}},
+                title:true, describe:true, status:true, serviceAmount:true,
+                client: {select:{name: true}},
+                technical: {select:{name: true}}
             },
         });
 
@@ -54,8 +57,9 @@ export class CallsController{
         const call = await prisma.call.findUnique({
             where: {id},
             select: {
-                title:true, describe:true, status:true, amount:true,
-                user: {select:{name: true}},
+                title:true, describe:true, status:true, serviceAmount:true,
+                client: {select:{name: true}},
+                technical: {select:{name: true}}
             },
         });
 
@@ -68,11 +72,12 @@ export class CallsController{
         })
 
         const bodySchema = z.object({
-            status: z.enum(["aberto", "em_andamento", "encerrado"])
+            status: z.enum(["open", "processing", "ended"]).optional(),
+            technical_id: z.number().optional()
         })
 
         const {id} = paramsSchema.parse(req.params)
-        const { status } = bodySchema.parse(req.body)
+        const { status, technical_id } = bodySchema.parse(req.body)
 
         if(!status){
             throw new AppError("Plese change something to update", 400)
@@ -80,7 +85,8 @@ export class CallsController{
 
         const call = await prisma.call.updateMany({
             data:{
-                status
+                status,
+                technicalId: technical_id
             },
             where:{
                 id
