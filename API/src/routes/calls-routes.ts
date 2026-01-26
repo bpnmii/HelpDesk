@@ -1,18 +1,20 @@
 import { Router } from "express";
 
-import { CallsController } from "@/controller/calls-controller";
+import { CallsController } from "../controller/calls-controller";
 
 import { ensureAuthenticated } from "@/middlewares/ensure-authenticated";
 import { verifyUserAuthorization } from "@/middlewares/verifyUserAuthorization";
 
-const callsRoutes = Router();
-const callsController = new CallsController();
+const callsRoutes = Router()
+const callsController = new CallsController()
 
-callsRoutes.post("/", callsController.create);
-callsRoutes.get("/", ensureAuthenticated, callsController.index);
-callsRoutes.get("/:id", callsController.show);
-callsRoutes.use(ensureAuthenticated, verifyUserAuthorization(["admin"]));
-callsRoutes.patch("/:id", ensureAuthenticated, callsController.update);
-callsRoutes.delete("/:id", ensureAuthenticated, callsController.remove);
+callsRoutes.post("/", callsController.create)
 
-export { callsRoutes };
+callsRoutes.get("/option/:id", callsController.find)
+callsRoutes.get("/:id", callsController.show)
+
+callsRoutes.get("/", ensureAuthenticated, verifyUserAuthorization(["admin", "technical"]), callsController.index)
+callsRoutes.patch("/:id", ensureAuthenticated, callsController.update)
+callsRoutes.delete("/:id", ensureAuthenticated, callsController.remove)
+
+export { callsRoutes }

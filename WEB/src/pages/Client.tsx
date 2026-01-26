@@ -1,11 +1,72 @@
-export function Client() {
+import { useEffect, useState } from "react";
+import { useAuth } from "../hooks/useAuth";
+import { api } from "../services/api";
 
-return (
-    <div className="bg-gray-600 w-7/8 p-12">
+import trash from "../assets/icons/trash.svg";
+import Pencil from "../assets/icons/pen-line.svg";
+import { Button } from "../components/Button";
+
+import Perfil from "../assets/user.png"
+
+export function Client() {
+  const [user, setUser] = useState<Client[]>([]);
+  const { session, isLoading } = useAuth();
+  // const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isLoading) return;
+    if (!session) return;
+
+    api.get("/users/").then((response) => {
+      setUser(response.data.users);
+      console.log(user);
+    });
+  }, [isLoading, session]);
+
+  return (
+    <main className="p-12">
       <h1 className="text-xl text-blue-dark font-semibold mb-4">
         Clientes
       </h1>
-      {}
-    </div>
-  )
+
+      <section className="w-fit border border-gray-500 rounded-xl p-2">
+        <table className="border-collapse">
+          <thead>
+            <tr className="text-sm text-gray-400 border-b border-gray-500">
+              <th className="px-7 py-2 text-left">Nome</th>
+              <th className="px-70 py-2 text-left">Email</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {user.map((client) => (
+              <tr className="border-b border-gray-500 last:border-b-0">
+                <td className="px-7 py-2">
+                    <div className="flex items-center gap-1">
+                        <img src={Perfil} alt="perfil" className="rounded-full h-6 w-6"/>
+                        <p className="text-xs font-medium">{client.name}</p>
+                    </div>
+                </td>
+                <td className="px-70 py-2 text-xs text-gray-200">
+                  {client.email}
+                </td>
+
+                <td className="px-2 py-2">
+                  <Button className="bg-gray-500 w-8 h-8">
+                    <img src={trash} alt="" />
+                  </Button>
+                </td>
+
+                <td className="px-2 py-2">
+                  <Button className="bg-gray-500 w-8 h-8">
+                    <img src={Pencil} alt="" />
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  );
 }

@@ -1,14 +1,18 @@
+type CallAPIStatus = "open" | "processing" | "ended"
+
 type CallAPIResponse = {
-    id: string
+    id: number
+    title: string
+    description: string
+    status: CallAPIStatus
+    serviceAmount: number
     userId: string
-    name: string
-    category: CategoriesAPIEnum
-    amount: number
-    filename: string
-    user: {
+    serviceName: string
+    client: {
         name: string
     }
     technical: {
-        name: string
+        name: string | null
     }
+    updatedAt: string
 }

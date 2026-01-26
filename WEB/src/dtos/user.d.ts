@@ -12,3 +12,29 @@ type UserAPIResponse = {
         profile: string
     }
 }
+
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: UserAPIRole;
+  hour: UserAPIHour;
+  profile: string;
+};
+
+type Client = {
+  id: string;
+  name: string;
+  email: string;
+  role: UserAPIRole;
+  profile: string;
+};
+
+type Technical = {
+  id: string;
+  name: string;
+  email: string;
+  role: UserAPIRole;
+  hour: UserAPIHour[];
+  profile: string;
+};

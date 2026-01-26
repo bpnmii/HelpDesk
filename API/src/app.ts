@@ -7,7 +7,7 @@ import { errorHandling } from "@/middlewares/error-handling"
 
 const app = express()
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: "http://localhost:5174"
 }))
 
 app.use(express.json())

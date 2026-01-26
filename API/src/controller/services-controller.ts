@@ -27,6 +27,7 @@ export class ServicesController {
       select: {
         name: true,
         amount: true,
+        status: true
       },
     });
 

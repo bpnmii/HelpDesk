@@ -63,7 +63,7 @@ export function NewCalls() {
         client_id: clientId,
       });
 
-      await api.post("/calls", data);
+      await api.post("/calls/", data);
       setShowAlert(true);
     } catch (error) {
       console.log(error);
@@ -108,7 +108,7 @@ export function NewCalls() {
             />
             <br />
             <Input
-              name="description"
+              name="describe"
               required
               legend="Descrição"
               type="text"
