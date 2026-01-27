@@ -18,7 +18,6 @@ if (!session) return;
 
 api.get("/users/").then((response) => {
 setUser(response.data.technicals);
-console.log(response.data.technicals.hour)
 });
 }, [isLoading, session]);
 
@@ -46,7 +45,7 @@ Novo
 
 <tbody>
 {user.map((user) => (
-<tr className="border-b border-gray-500 last:border-b-0">
+<tr key={user.id} className="border-b border-gray-500 last:border-b-0">
 <td className="px-7 py-2">
 <div className="flex items-center gap-1">
 <img src={Perfil} alt="perfil" className="rounded-full h-6 w-6"/>

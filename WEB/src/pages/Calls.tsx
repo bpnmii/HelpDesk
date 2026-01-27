@@ -194,7 +194,7 @@ export function Calls() {
                     </div>
                   </td>
                   <td className="px-5 py-2">
-                    <Button className="bg-gray-500 w-8 h-8">
+                    <Button onClick={() => navigate("/CallDetail")} className="bg-gray-500 w-8 h-8">
                       <img src={Eye} alt="" />
                     </Button>
                   </td>

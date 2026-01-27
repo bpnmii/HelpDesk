@@ -7,21 +7,68 @@ import { Button } from "../components/Button";
 import plus from "../assets/icons/inative/plus1.svg";
 import ban from "../assets/icons/inative/ban.svg"
 import check from "../assets/icons/inative/circle-check.svg"
+import { ZodError } from "zod";
+import { AxiosError } from "axios";
+import Update from "../components/Update";
 
 export function Services() {
   const [service, setServices] = useState<Service[]>([]);
   const { session, isLoading } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
   // const navigate = useNavigate();
 
-  useEffect(() => {
-    if (isLoading) return;
-    if (!session) return;
+  async function Active(name: string) {
+        try {
+            const data = {status : "active"}
+            
 
-    api.get("/services/").then((response) => {
-      setServices(response.data);
-      console.log(service);
-    });
-  }, [isLoading, session]);
+            await api.patch(`/services/${name}`, data)
+
+            window.location.reload()
+        } catch (error) {
+            console.log(error)
+            
+            if(error instanceof ZodError){
+                return { message: error.issues[0].message}
+            }
+
+            if(error instanceof AxiosError){
+                return { message: error.response?.data.message}
+            }
+
+            return { message: "Não foi possível entrar!" }
+        }
+    }
+
+    async function Inative(name: string) {
+        try {
+            const data = {status : "inative"}
+
+            await api.patch(`/services/${name}`, data)
+            window.location.reload()
+        } catch (error) {
+            console.log(error)
+            
+            if(error instanceof ZodError){
+                return { message: error.issues[0].message}
+            }
+
+            if(error instanceof AxiosError){
+                return { message: error.response?.data.message}
+            }
+
+            return { message: "Não foi possível entrar!" }
+        }
+    }
+
+    useEffect(() => {
+        if (isLoading) return;
+        if (!session) return;
+
+        api.get("/services/").then((response) => {
+        setServices(response.data);
+        });
+        }, [isLoading, session]);
 
   return (
     <main className="p-12">
@@ -53,37 +100,37 @@ export function Services() {
                   R$ {service.amount.toFixed(2)}
                 </td>
                 <td className="px-60 py-2">
-                  <div
-                    className={`flex justify-center items-center gap-1 px-1 py-1.5 text-xs text-gray-200 font-medium rounded-xl
-                  ${service.status === "inative" ? " bg-red-200" : ""}
-                  ${service.status === "active" ? "bg-green-200" : ""}
-                  ${service.status === "inative" ? " text-red-800" : ""}
-                  ${service.status === "active" ? "text-green-800" : ""} `}
-                  >
-                    {service.status === "active" ? "Ativo" : "Inativo"}
+                  <div className={`flex justify-center items-center gap-1 px-1 py-1.5 text-xs text-gray-200 font-medium rounded-xl ${service.status === "inative" ? " bg-red-200 text-red-800" : "bg-green-200 text-green-800"} `}>
+                  {service.status === "active" ? "Ativo" : "Inativo"}
                   </div>
                 </td>
 
                 <td className="px-7 py-2 ">
                   {service.status === "active" ? 
-                    <button className="flex gap-2 text-xs text-gray-300">
+                    <Button onClick={() => Inative(service.name)} className="flex gap-2 text-xs text-gray-300 bg-transparent border-none hover:bg-transparent hover:border-none">
                       <img src={ban} alt="" />
                       Desativar
-                    </button>
+                    </Button>
                   : 
-                    <button className="flex gap-2 text-xs text-gray-300">
+                    <Button onClick={() => Active(service.name)} className="flex gap-2 text-xs text-gray-300 bg-transparent border-none hover:bg-transparent hover:border-none">
                       <img src={check} alt="" />
                       Reativar
-                    </button>
+                    </Button>
                   }
 
                 </td>
 
                 <td className="px-2 py-2">
-                  <Button className="bg-gray-500 w-8 h-8">
+                  <Button onClick={() => setIsOpen(true)} className="bg-gray-500 w-8 h-8">
                     <img src={Pencil} alt="" />
                   </Button>
                 </td>
+                    <Update
+                        isOpen={isOpen}
+                        onClose={() => {
+                          setIsOpen(false);
+                        }}
+                      />
               </tr>
             ))}
           </tbody>

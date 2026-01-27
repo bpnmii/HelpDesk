@@ -8,7 +8,7 @@ type UserAPIResponse = {
         name: string
         email: string
         role: UserAPIRole
-        hour: UserAPIHour
+        hour: UserAPIHour[]
         profile: string
     }
 }
@@ -18,7 +18,7 @@ type User = {
   name: string;
   email: string;
   role: UserAPIRole;
-  hour: UserAPIHour;
+  hour: UserAPIHour[];
   profile: string;
 };
 

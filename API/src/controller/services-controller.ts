@@ -42,19 +42,21 @@ export class ServicesController {
     const bodySchema = z.object({
       serviceName: z.string().optional(),
       amount: z.number().optional(),
+      status: z.enum(["active", "inative"]).optional(),
     });
 
     const { name } = paramsSchema.parse(req.params);
-    const { serviceName, amount } = bodySchema.parse(req.body);
+    const { serviceName, amount, status } = bodySchema.parse(req.body);
 
-    if (!name && !amount) {
+    if (!name && !amount && !status) {
       throw new AppError("Plese change something to update", 400);
     }
 
-    const service = await prisma.service.updateMany({
+    const service = await prisma.service.update({
       data: {
         name: serviceName,
         amount,
+        status,
       },
       where: {
         name,
@@ -78,6 +80,6 @@ export class ServicesController {
       where: { name },
     });
 
-    return res.status(202).json({ message: "Service deleted sucessfully"});
+    return res.status(202).json({ message: "Service deleted sucessfully", service});
   }
 }

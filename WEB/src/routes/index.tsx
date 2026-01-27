@@ -13,6 +13,7 @@ import { Aside } from "../components/Aside"
 
 import {Calls} from "../pages/Calls"
 import { NewCalls } from "../pages/NewCalls"
+import { CallDetail } from "../pages/CallDetail"
 
 import { Client } from "../pages/Client"
 import { Technicals } from "../pages/Technicals"
@@ -36,6 +37,7 @@ export function Index(){
 
             <Route path="/" element={<Aside />}>
                 <Route path="/Calls" element={<Calls/>} />
+                <Route path="/CallDetail" element={<CallDetail/>} />
 
                 {user.session?.user.role === "client"? <Route path="/NewCalls" element={<NewCalls />} /> : ""}
 

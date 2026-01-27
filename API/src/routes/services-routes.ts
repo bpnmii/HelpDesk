@@ -10,7 +10,7 @@ const servicesController = new ServicesController();
 
 servicesRoutes.post("/", servicesController.create);
 servicesRoutes.get("/", servicesController.index);
-servicesRoutes.use(verifyUserAuthorization(["admin"]))
+// servicesRoutes.use(verifyUserAuthorization(["admin"]))
 servicesRoutes.patch("/:name", servicesController.update);
 servicesRoutes.delete("/:name", servicesController.remove);
 

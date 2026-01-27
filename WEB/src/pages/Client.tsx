@@ -13,12 +13,21 @@ export function Client() {
   const { session, isLoading } = useAuth();
   // const navigate = useNavigate();
 
+  async function Delete(id: number) {
+        try {
+            await api.delete(`/users/${id}`)
+            window.location.reload()
+        } catch (error) {
+            console.error("Error at deleting", error)
+        }
+    }
+
   useEffect(() => {
     if (isLoading) return;
     if (!session) return;
 
     api.get("/users/").then((response) => {
-      setUser(response.data.users);
+      setUser(response.data.clients);
       console.log(user);
     });
   }, [isLoading, session]);
@@ -40,7 +49,7 @@ export function Client() {
 
           <tbody>
             {user.map((client) => (
-              <tr className="border-b border-gray-500 last:border-b-0">
+              <tr key={client.id} className="border-b border-gray-500 last:border-b-0">
                 <td className="px-7 py-2">
                     <div className="flex items-center gap-1">
                         <img src={Perfil} alt="perfil" className="rounded-full h-6 w-6"/>
@@ -52,7 +61,7 @@ export function Client() {
                 </td>
 
                 <td className="px-2 py-2">
-                  <Button className="bg-gray-500 w-8 h-8">
+                  <Button onClick={() => Delete(Number(client.id))} className="bg-gray-500 w-8 h-8">
                     <img src={trash} alt="" />
                   </Button>
                 </td>
