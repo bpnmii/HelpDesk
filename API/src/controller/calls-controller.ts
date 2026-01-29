@@ -1,21 +1,24 @@
 import { AppError } from "@/utils/AppError";
-import { Request, Response} from "express";
-import { prisma } from "@/database/prisma";
-import {z} from "zod"
+import { Request, Response } from "express";
+import {prisma} from "@/database/prisma"
+import { z } from "zod"
 
 export class CallsController{
-    async create(req:Request, res: Response){
-         const bodySchema = z.object({
-            title: z.string().min(3, { message: "Put a valid title" }),
+    async create(req: Request, res: Response){
+        const bodySchema = z.object({
+            title: z.string(),
             describe: z.string(),
-            service_amount: z.number().positive(),
             status: z.enum(["open", "processing", "ended"]).optional(),
-            service_name: z.string().min(6, { message: "Put a valid service name" }),
+            service_amount: z.number().positive(),
             client_id: z.number(),
-            technical_id:z.number().optional()
-        });
+            technical_id: z.number().optional(),
+            service_name: z.string(),
+            servicesArray: z.array(z.string()).optional(),
+            amount: z.number().optional()
 
-        const { title, service_name, describe, service_amount, client_id,  technical_id,status } = bodySchema.parse(req.body);
+        })
+
+        const {title, describe, status, service_amount,client_id, technical_id,service_name, } = bodySchema.parse(req.body)
 
         if(status === "ended"){
             throw new AppError("This call has ended", 401)
@@ -23,29 +26,29 @@ export class CallsController{
 
         const calls = await prisma.call.create({
             data: {
-                title,
-                describe,
+                title, describe, status, 
                 serviceAmount: service_amount,
-                status,
+                clientId: client_id, 
+                TechnicalId: technical_id,
                 serviceName: service_name,
-                clientId: client_id,
-                technicalId: technical_id
-            },
-        });
+                servicesArray: [service_name],
+                amount: service_amount
+            }
+        })
 
         return res.json(calls)
     }
 
     async index(req: Request, res: Response){
-        const calls = await prisma.call.findMany({
-            select: {
-                id: true ,title:true, describe:true, status:true, serviceName: true,serviceAmount:true, updatedAt:true,
-                client: {select:{name: true}},
-                technical: {select:{name: true}}
-            },
-        });
-
-        return res.json(calls)
+     const calls = await prisma.call.findMany({
+        select: {
+            id:true, title:true, describe:true, status:true, serviceName:true, serviceAmount:true, servicesArray: true, amount: true, updatedAt: true, createdAt: true, 
+            client: {select: {name: true}},
+            technical: {select: {name: true}},
+        },
+     })
+        
+     return res.json(calls)
     }
 
     async find(req: Request, res: Response){
@@ -58,9 +61,9 @@ export class CallsController{
         const calls = await prisma.call.findMany({
             where: {clientId: id},
             select: {
-                id:true ,title:true, describe:true, status:true, serviceName: true, serviceAmount:true, updatedAt: true,
+                id:true ,title:true, describe:true, status:true, serviceName: true, serviceAmount:true, servicesArray: true, amount: true, updatedAt: true, createdAt: true,
                 client: {select: {name: true}},
-                technical: {select: {name: true}},
+                technical: {select: {name: true, email: true}},
             },
      })
         
@@ -69,20 +72,21 @@ export class CallsController{
 
     async show(req: Request, res: Response){
         const paramsSchema = z.object({
-            id: z.coerce.number(),
-        });
-        const { id } = paramsSchema.parse(req.params);
+            id: z.coerce.number()
+        })
 
-        const call = await prisma.call.findUnique({
+        const {id} = paramsSchema.parse(req.params)
+
+        const calls = await prisma.call.findUnique({
             where: {id},
             select: {
-                id: true, title:true, describe:true, status:true, serviceName:true, serviceAmount:true, updatedAt: true,
-                client: {select:{name: true}}, 
-                technical: {select:{name: true}}
+                id:true ,title:true, describe:true, status:true, serviceName: true, serviceAmount:true, servicesArray: true, amount: true, updatedAt: true, createdAt: true,
+                client: {select: {name: true}},
+                technical: {select: {name: true, email: true}},
             },
-        });
+        })
 
-        return res.json(call)
+        return res.json(calls)
     }
 
     async update(req: Request, res: Response){
@@ -92,38 +96,64 @@ export class CallsController{
 
         const bodySchema = z.object({
             status: z.enum(["open", "processing", "ended"]).optional(),
-            technical_id: z.number().optional()
+            technical_id: z.number().optional(),
         })
 
         const {id} = paramsSchema.parse(req.params)
-        const { status, technical_id } = bodySchema.parse(req.body)
 
-        if(!status){
-            throw new AppError("Plese change something to update", 400)
-        }
+        const {status, technical_id,} = bodySchema.parse(req.body)
 
-        const call = await prisma.call.updateMany({
+        const call = await prisma.call.update({
             data:{
-                status,
-                technicalId: technical_id
+                status ,
+                TechnicalId: technical_id, 
             },
             where:{
                 id
             }
         })
 
-        return res.json({message: "update realised", call})
+        return res.json(call)
     }
 
-    async remove(req: Request, res: Response){
+    async pricing(req: Request, res: Response){
         const paramsSchema = z.object({
             id: z.coerce.number()
         })
 
-        const { id } = paramsSchema.parse(req.params);
+        const bodySchema = z.object({
+            amount: z.number().optional(),
+            servicesArray: z.array(z.string()).optional(),
+        })
 
-        const call = await prisma.call.delete({where: { id } })
+        const {id} = paramsSchema.parse(req.params)
 
-        return res.status(202).json({message: "User deleted sucessfully", call})
+        const {servicesArray, amount} = bodySchema.parse(req.body)
+
+        const call = await prisma.call.update({
+            data:{
+                amount,
+                servicesArray:{
+                    push: servicesArray
+                }
+            },
+            where:{
+                id
+            }
+        })
+
+        return res.json(call,)
+    }
+
+    async remove(req: Request, res: Response ){
+        const paramsSchema = z.object({
+            id: z.coerce.number()
+        })
+
+        const {id} = paramsSchema.parse(req.params)
+
+        const call = await prisma.call.delete({where:{id}})
+
+        return res.status(202).json({message: "Call deleted sucessfully", call})
     }
 }

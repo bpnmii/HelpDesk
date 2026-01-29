@@ -6,21 +6,25 @@ import trash from "../assets/icons/trash.svg";
 import Pencil from "../assets/icons/pen-line.svg";
 import { Button } from "../components/Button";
 
-import Perfil from "../assets/user.png"
+import Perfil from "../assets/user.png";
+import { UploadUsers } from "../components/UploadUsers";
 
 export function Client() {
   const [user, setUser] = useState<Client[]>([]);
   const { session, isLoading } = useAuth();
   // const navigate = useNavigate();
 
+  const [param, setParam] = useState("")
+  const [upload, setUpload] = useState(false);
+
   async function Delete(id: number) {
-        try {
-            await api.delete(`/users/${id}`)
-            window.location.reload()
-        } catch (error) {
-            console.error("Error at deleting", error)
-        }
+    try {
+      await api.delete(`/users/${id}`);
+      window.location.reload();
+    } catch (error) {
+      console.error("Error at deleting", error);
     }
+  }
 
   useEffect(() => {
     if (isLoading) return;
@@ -34,9 +38,7 @@ export function Client() {
 
   return (
     <main className="p-12">
-      <h1 className="text-xl text-blue-dark font-semibold mb-4">
-        Clientes
-      </h1>
+      <h1 className="text-xl text-blue-dark font-semibold mb-4">Clientes</h1>
 
       <section className="w-fit border border-gray-500 rounded-xl p-2">
         <table className="border-collapse">
@@ -49,25 +51,35 @@ export function Client() {
 
           <tbody>
             {user.map((client) => (
-              <tr key={client.id} className="border-b border-gray-500 last:border-b-0">
+              <tr
+                key={client.id}
+                className="border-b border-gray-500 last:border-b-0"
+              >
                 <td className="px-7 py-2">
-                    <div className="flex items-center gap-1">
-                        <img src={Perfil} alt="perfil" className="rounded-full h-6 w-6"/>
-                        <p className="text-xs font-medium">{client.name}</p>
-                    </div>
+                  <div className="flex items-center gap-1">
+                    <img
+                      src={Perfil}
+                      alt="perfil"
+                      className="rounded-full h-6 w-6"
+                    />
+                    <p className="text-xs font-medium">{client.name}</p>
+                  </div>
                 </td>
                 <td className="px-70 py-2 text-xs text-gray-200">
                   {client.email}
                 </td>
 
                 <td className="px-2 py-2">
-                  <Button onClick={() => Delete(Number(client.id))} className="bg-gray-500 w-8 h-8">
+                  <Button
+                    onClick={() => Delete(Number(client.id))}
+                    className="bg-gray-500 w-8 h-8"
+                  >
                     <img src={trash} alt="" />
                   </Button>
                 </td>
 
                 <td className="px-2 py-2">
-                  <Button className="bg-gray-500 w-8 h-8">
+                 <Button onClick={() => (setUpload(true), setParam(client.id))} className="bg-gray-500 w-8 h-8">
                     <img src={Pencil} alt="" />
                   </Button>
                 </td>
@@ -76,6 +88,7 @@ export function Client() {
           </tbody>
         </table>
       </section>
+      <UploadUsers isOpen={upload} onClose={() => setUpload(false)} Search={Number(param)}/>
     </main>
   );
 }

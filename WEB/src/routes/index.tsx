@@ -13,15 +13,13 @@ import { Aside } from "../components/Aside"
 
 import {Calls} from "../pages/Calls"
 import { NewCalls } from "../pages/NewCalls"
-import { CallDetail } from "../pages/CallDetail"
+import { CallDetails } from "../pages/CallDetails"
 
 import { Client } from "../pages/Client"
 import { Technicals } from "../pages/Technicals"
 import { Services } from "../pages/Services"
 import { useAuth } from "../hooks/useAuth"
-
-
-
+import { NewTechnical } from "../pages/NewTechnical"
 
 export function Index(){
      const user = useAuth();
@@ -32,12 +30,13 @@ export function Index(){
             <Route path="/" element={<AuthLayout />}>
                 <Route path="/" element={<SignIn/>}/>
                 <Route path="/SignUp" element={<SignUp/>}/>
-            </Route>
+            </Route>    
 
 
             <Route path="/" element={<Aside />}>
                 <Route path="/Calls" element={<Calls/>} />
-                <Route path="/CallDetail" element={<CallDetail/>} />
+                <Route path="/CallDetails/:id" element={<CallDetails/>} />
+
 
                 {user.session?.user.role === "client"? <Route path="/NewCalls" element={<NewCalls />} /> : ""}
 
@@ -45,6 +44,8 @@ export function Index(){
 
                 {user.session?.user.role === "admin"? <Route path="/Technicals" element={<Technicals/>} /> : ""}
 
+                {user.session?.user.role === "admin"? <Route path="/NewTechnical" element={<NewTechnical/>} /> : ""}
+                
                 {user.session?.user.role === "admin"? <Route path="/Services" element={<Services/>} /> : ""}
                 
             </Route>

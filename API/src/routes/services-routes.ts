@@ -12,6 +12,7 @@ servicesRoutes.post("/", servicesController.create);
 servicesRoutes.get("/", servicesController.index);
 // servicesRoutes.use(verifyUserAuthorization(["admin"]))
 servicesRoutes.patch("/:name", servicesController.update);
+servicesRoutes.get("/:name", servicesController.show);
 servicesRoutes.delete("/:name", servicesController.remove);
 
 export { servicesRoutes };

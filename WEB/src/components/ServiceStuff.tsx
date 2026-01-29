@@ -1,5 +1,3 @@
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
 import { useState } from "react";
 import { Input } from "./Input";
 import close from "../assets/icons/inative/Button.svg"
@@ -10,12 +8,8 @@ type ModalProps = {
   onClose: () => void;
 };
 
-export default function Update({ isOpen, onClose }: ModalProps) {
+export default function ServiceStuff({ isOpen, onClose }: ModalProps) {
   if (!isOpen) return null;
-
-  const navigate = useNavigate();
-  const user = useAuth();
-  const [profileOpen, setProfileOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false)
 
   return (

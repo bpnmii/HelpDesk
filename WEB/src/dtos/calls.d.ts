@@ -3,16 +3,20 @@ type CallAPIStatus = "open" | "processing" | "ended"
 type CallAPIResponse = {
     id: number
     title: string
-    description: string
+    describe: string
     status: CallAPIStatus
     serviceAmount: number
+    servicesArray: String[]
+    amount: Number
     userId: string
     serviceName: string
     client: {
-        name: string
+        name: string | null
     }
     technical: {
         name: string | null
+        email: string | null
     }
     updatedAt: string
+    createdAt: string
 }

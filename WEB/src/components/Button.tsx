@@ -9,8 +9,9 @@ type Props = React.ComponentProps<"button"> & {
 
 const variants = {
     button: {
+        
         xs: "h-6 w-6",
-        sm: "h-8 ",
+        sm: "h-10 w-17 ",
         md: "h-10 w-full ",
         lg: "h-12 w-full",
     }

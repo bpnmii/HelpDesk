@@ -5,7 +5,7 @@ CREATE TYPE "BusinessHour" AS ENUM ('H08', 'H09', 'H10', 'H11', 'H12', 'H13', 'H
 CREATE TYPE "CallStatus" AS ENUM ('open', 'processing', 'ended');
 
 -- CreateEnum
-CREATE TYPE "ServiceStatus" AS ENUM ('active', 'inative');
+CREATE TYPE "ServiceStatus" AS ENUM ('active', 'inactive');
 
 -- CreateEnum
 CREATE TYPE "Role" AS ENUM ('client', 'admin', 'technical');
@@ -36,11 +36,14 @@ CREATE TABLE "calls" (
     "title" TEXT NOT NULL,
     "describe" TEXT NOT NULL,
     "status" "CallStatus" DEFAULT 'open',
+    "servicesArray" TEXT[],
+    "amount" DOUBLE PRECISION,
     "service_amount" DOUBLE PRECISION NOT NULL,
     "client_id" INTEGER NOT NULL,
     "technical_id" INTEGER,
     "service_name" TEXT NOT NULL,
     "updated_at" TIMESTAMP(3),
+    "created_at" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "calls_pkey" PRIMARY KEY ("id")
 );

@@ -14,6 +14,7 @@ export class UsersController {
       hour: z
         .array(
           z.enum([
+            "H07",
             "H08",
             "H09",
             "H10",
@@ -29,6 +30,7 @@ export class UsersController {
             "H20",
             "H21",
             "H22",
+            "H23",
           ]),
         )
         .optional(),
@@ -101,6 +103,7 @@ export class UsersController {
       hour: z
         .array(
           z.enum([
+            "H07",
             "H08",
             "H09",
             "H10",
@@ -116,6 +119,7 @@ export class UsersController {
             "H20",
             "H21",
             "H22",
+            "H23",
           ]),
         )
         .optional(),
@@ -128,12 +132,17 @@ export class UsersController {
       throw new AppError("Please change something to update", 400);
     }
 
+    let hashedPassword: string | undefined
+    if (password) {
+        hashedPassword = await hash(password, 8)
+    }
+
     const user = await prisma.user.update({
       where: { id },
       data: {
         name,
         email,
-        password,
+        password: hashedPassword,
         profile,
         hour,
       },
